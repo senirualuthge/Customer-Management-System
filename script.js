@@ -1,11 +1,3 @@
-/* ==========================================================================
-   Customer Management System - Application Logic
-   Everything is plain JavaScript, no libraries. The file is split into
-   numbered sections so the flow is easy to follow during the viva.
-   ========================================================================== */
-
-/* ---------- 1. Storage Key, Statuses & Colours ---------- */
-
 const STORAGE_KEY = "icet-customers-v1";
 
 const STATUS_LIST = ["Enquiry", "Follow-up", "Enrolled", "Lost"];
@@ -17,7 +9,6 @@ const STATUS_COLORS = {
     "Lost": "var(--s-lost)"
 };
 
-/* ---------- 2. Elements From index.html ---------- */
 
 const statsBox = document.getElementById("stats");
 const rowsBox = document.getElementById("rows");
@@ -41,13 +32,11 @@ const saveButton = document.getElementById("save");
 const cancelButton = document.getElementById("cancel");
 const themeButton = document.getElementById("theme");
 
-/* ---------- 3. State ---------- */
 
 let customers = [];
 let editingId = null;
 let pendingDeleteId = null;
 
-/* ---------- 4. Loading & Saving ---------- */
 
 function todayString() {
     return new Date().toISOString().slice(0, 10);
@@ -65,7 +54,6 @@ function loadCustomers() {
         return saved;
     }
 
-    // Nothing in storage yet, so start with a few sample customers.
     let today = todayString();
     return [
         {
@@ -105,15 +93,11 @@ function saveCustomers() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
     } catch (err) {
-        // Storage can be full or blocked in private mode. The table still
-        // works for the current visit, so there is nothing else to do here.
+        
     }
 }
 
-/* ---------- 5. Small Helpers ---------- */
 
-// Names and notes are typed by the user, so they are escaped before they
-// go inside innerHTML. Otherwise someone could save HTML and break the table.
 function escapeHtml(value) {
     let div = document.createElement("div");
     div.textContent = value === undefined || value === null ? "" : String(value);
@@ -137,7 +121,6 @@ function validateForm() {
     return "";
 }
 
-/* ---------- 6. Drawing The Table ---------- */
 
 function visibleCustomers() {
     let query = searchBox.value.trim().toLowerCase();
@@ -161,7 +144,6 @@ function visibleCustomers() {
         result.push(c);
     }
 
-    // Newest customer first (id comes from Date.now()).
     result.sort(function (a, b) {
         return b.id - a.id;
     });
@@ -243,7 +225,6 @@ function renderCustomers() {
     renderStats();
 }
 
-/* ---------- 7. Add / Edit Form ---------- */
 
 function openForm(c) {
     if (c) {
@@ -316,7 +297,6 @@ function saveCustomer() {
     renderCustomers();
 }
 
-/* ---------- 8. Events ---------- */
 
 addButton.addEventListener("click", function () {
     openForm(null);
@@ -359,8 +339,7 @@ rowsBox.addEventListener("click", function (event) {
 searchBox.addEventListener("input", renderCustomers);
 filterBox.addEventListener("change", renderCustomers);
 
-// The CSS follows the system theme unless data-theme is set, so the button
-// just asks "what am I showing right now?" and switches to the other one.
+
 themeButton.addEventListener("click", function () {
     let root = document.documentElement;
     let current = root.getAttribute("data-theme");
@@ -374,7 +353,6 @@ themeButton.addEventListener("click", function () {
     root.setAttribute("data-theme", showingDark ? "light" : "dark");
 });
 
-/* ---------- 9. Start ---------- */
 
 customers = loadCustomers();
 renderCustomers();
