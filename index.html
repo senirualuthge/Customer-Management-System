@@ -3,46 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ICET Customer Management</title>
+<meta name="color-scheme" content="light dark">
+<title> Customer Management System </title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
+<div class="app">
+
 <header>
- <h1>ICET Customer Management<small>Track enquiries, follow-ups and enrolments in one place.</small></h1>
+ <h1>Customer Management<small>Track enquiries, follow-ups and enrolments in one place.</small></h1>
  <div style="display:flex;gap:8px"><button class="btn" id="theme">Switch theme</button><button class="btn primary" id="add">Add customer</button></div>
 </header>
 
-<section class="stats" id="stats"></section>
+<main>
+ <section class="stats" id="stats" aria-label="Customer summary"></section>
 
-<section class="panel" id="form" hidden>
- <h2 id="formTitle" style="margin:0 0 12px;font-size:1.1rem">Add customer</h2>
- <div class="grid">
-  <div><label for="f-name">Full name</label><input id="f-name" autocomplete="off"></div>
-  <div><label for="f-phone">Phone</label><input id="f-phone" inputmode="tel" autocomplete="off"></div>
-  <div><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="off"></div>
-  <div><label for="f-course">Course interest</label>
-   <select id="f-course"><option>Java Programming</option><option>SQL &amp; DBMS</option><option>Web Development</option><option>Python</option><option>Diploma in Software Engineering</option><option>Other</option></select></div>
-  <div><label for="f-status">Status</label>
-   <select id="f-status"><option>Enquiry</option><option>Follow-up</option><option>Enrolled</option><option>Lost</option></select></div>
-  <div class="full"><label for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea></div>
- </div>
- <div class="err" id="err" role="alert"></div>
- <div class="actions"><button class="btn primary" id="save">Save customer</button><button class="btn" id="cancel">Cancel</button></div>
-</section>
+ <section class="panel form-panel" id="form" hidden aria-labelledby="formTitle">
+  <h2 id="formTitle">Add customer</h2>
+  <div class="grid">
+   <div class="field"><label for="f-name">Full name</label><input id="f-name" autocomplete="off" placeholder="e.g. Nimal Perera"></div>
+   <div class="field"><label for="f-phone">Phone</label><input id="f-phone" inputmode="tel" autocomplete="off" placeholder="0771234567"></div>
+   <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="off" placeholder="name@example.com"></div>
+   <div class="field"><label for="f-course">Course interest</label>
+    <select id="f-course"><option>Java Programming</option><option>SQL &amp; DBMS</option><option>Web Development</option><option>Python</option><option>Diploma in Software Engineering</option><option>Other</option></select></div>
+   <div class="field"><label for="f-status">Status</label>
+    <select id="f-status"><option>Enquiry</option><option>Follow-up</option><option>Enrolled</option><option>Lost</option></select></div>
+   <div class="field full"><label for="f-notes">Notes</label><textarea id="f-notes" rows="2" placeholder="Anything worth remembering for the next call"></textarea></div>
+  </div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="actions">
+   <button class="btn primary" id="save" type="button">Save customer</button>
+   <button class="btn" id="cancel" type="button">Cancel</button>
+  </div>
+ </section>
 
-<div class="bar">
- <input id="q" type="search" placeholder="Search by name, phone, email or course" aria-label="Search customers">
- <select id="filter" aria-label="Filter by status"><option value="">All statuses</option><option>Enquiry</option><option>Follow-up</option><option>Enrolled</option><option>Lost</option></select>
-</div>
+ <section class="panel list-panel" aria-labelledby="listTitle">
+  <div class="listhead">
+   <h2 id="listTitle">Customers</h2>
+   <div class="bar">
+    <input id="q" type="search" placeholder="Search name, phone, email or course" aria-label="Search customers">
+    <select id="filter" aria-label="Filter by status"><option value="">All statuses</option><option>Enquiry</option><option>Follow-up</option><option>Enrolled</option><option>Lost</option></select>
+   </div>
+  </div>
+  <div class="tablebox">
+   <table>
+    <thead><tr><th>Customer</th><th>Course</th><th>Status</th><th>Added</th><th>Actions</th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+   <div class="empty" id="empty" hidden>No customers match. Add a customer or clear the search.</div>
+  </div>
+ </section>
+</main>
 
-<div class="tablebox">
- <table>
-  <thead><tr><th>Customer</th><th>Course</th><th>Status</th><th>Added</th><th>Actions</th></tr></thead>
-  <tbody id="rows"></tbody>
- </table>
- <div class="empty" id="empty" hidden>No customers match. Add a customer or clear the search.</div>
-</div>
 </div>
 
 <script src="script.js"></script>
